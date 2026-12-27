@@ -13,6 +13,7 @@ import { DevRuntimeReporter } from '@open-mercato/ui/backend/dev/DevRuntimeRepor
 export const metadata: Metadata = {
   title: 'FIKALYNDIA ERP',
   description: 'Sistema gestionale per agricoltura, trasformazione e filiere circolari FIKALYNDIA',
+  robots: { index: false, follow: false },
   icons: {
     icon: '/fikalyndia/brand-icon.webp',
   },
