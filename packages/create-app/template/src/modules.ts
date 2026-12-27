@@ -70,6 +70,7 @@ export const moduleOverrideExamples: ModuleOverrides = {
 
 export const enabledModules: ModuleEntry[] = [
   { id: 'dashboards', from: '@open-mercato/core' },
+  { id: 'fikalyndia_operations', from: '@app' },
   { id: 'auth', from: '@open-mercato/core' },
   { id: 'directory', from: '@open-mercato/core' },
   { id: 'customers', from: '@open-mercato/core' },
@@ -235,6 +236,14 @@ export const enabledModules: ModuleEntry[] = [
   // { id: 'forms', from: '@open-mercato/core' },
   { id: 'ratelimit_probe', from: '@app' },
 ]
+
+// Demo/probe modules remain available only for upstream integration tests.
+if (!parseBooleanWithDefault(process.env.OM_INTEGRATION_TEST, false)) {
+  for (const id of ['example', 'ratelimit_probe']) {
+    const index = enabledModules.findIndex(entry => entry.id === id)
+    if (index >= 0) enabledModules.splice(index, 1)
+  }
+}
 
 // Official modules activated via official-modules.json / official-modules.local.json
 // (managed by `yarn official-modules`; backed by the external/official-modules submodule).

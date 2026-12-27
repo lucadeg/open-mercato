@@ -21,5 +21,13 @@
   "fikalyndia.operations.step.transformation": "Trasformazione",
   "fikalyndia.operations.step.quality": "Controllo qualità",
   "fikalyndia.operations.step.recovery": "Recupero materia",
-  "fikalyndia.operations.step.planning": "Forniture e commesse"
+  "fikalyndia.operations.step.planning": "Forniture e commesse",
+  "app.metadata.description": "Sistema gestionale per agricoltura, trasformazione e filiere circolari FIKALYNDIA",
+  "app.metadata.title": "FIKALYNDIA ERP",
+  "app.page.logoAlt": "Logo FIKALYNDIA",
+  "app.page.subtitle": "Agricoltura, trasformazione e colture dedicate",
+  "app.page.title": "FIKALYNDIA ERP",
+  "appShell.productName": "FIKALYNDIA ERP",
+  "auth.login.brandName": "FIKALYNDIA ERP",
+  "auth.login.logoAlt": "Logo FIKALYNDIA"
 }

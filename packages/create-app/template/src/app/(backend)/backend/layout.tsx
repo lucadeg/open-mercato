@@ -117,6 +117,7 @@ export default async function BackendLayout({
     <I18nProvider locale={locale} dict={dict} localeLocked={resolveForcedLocale(process.env) !== null} supportedLocales={supportedLocales}>
       <AppShell
         productName={productName}
+        logo={{ src: '/fikalyndia/brand-icon.webp', alt: productName, preserveAspectRatio: true }}
         email={auth?.email}
         canManageUpgradeActions={canManageUpgradeActions}
         groups={[]}

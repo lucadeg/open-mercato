@@ -1,9 +1,31 @@
 import type { CustomEntitySpec, CustomFieldDefinition } from '@open-mercato/shared/modules/entities'
-const text = (key: string, label: string, required = false): CustomFieldDefinition => ({ key, label, kind: 'text', required, indexed: required, filterable: true, formEditable: true })
+const requiredRules = (required: boolean): NonNullable<CustomFieldDefinition['validation']> =>
+  required ? [{ rule: 'required', message: 'Campo obbligatorio' }] : []
+const text = (key: string, label: string, required = false): CustomFieldDefinition => ({
+  key, label, kind: 'text', required, indexed: required, filterable: true, formEditable: true,
+  ...(required ? { validation: requiredRules(true) } : {}),
+})
 const memo = (key: string, label: string): CustomFieldDefinition => ({ key, label, kind: 'multiline', editor: 'plain', formEditable: true })
-const number = (key: string, label: string, required = false): CustomFieldDefinition => ({ key, label, kind: 'float', required, filterable: true, formEditable: true, validation: [{rule: 'gte', param: 0, message: 'Il valore non può essere negativo'}] })
-const date = (key: string, label: string, required = false): CustomFieldDefinition => ({ key, label, kind: 'date', required, filterable: true, formEditable: true })
-const choice = (key: string, label: string, options: { value: string; label: string }[], defaultValue?: string): CustomFieldDefinition => ({ key, label, kind: 'select', required: true, filterable: true, formEditable: true, options, ...(defaultValue ? { defaultValue } : {}) })
+const number = (key: string, label: string, required = false): CustomFieldDefinition => ({
+  key, label, kind: 'float', required, filterable: true, formEditable: true,
+  validation: [...requiredRules(required), { rule: 'float', message: 'Inserire un numero finito' }, { rule: 'gte', param: 0, message: 'Il valore non può essere negativo' }],
+})
+const date = (key: string, label: string, required = false): CustomFieldDefinition => ({
+  key, label, kind: 'date', required, filterable: true, formEditable: true,
+  validation: [...requiredRules(required), { rule: 'date', message: 'Inserire una data valida' }],
+})
+const choice = (key: string, label: string, options: { value: string; label: string }[], defaultValue?: string): CustomFieldDefinition => {
+  // All option identifiers are controlled slugs. The native server validator uses
+  // explicit rules, not the UI select's options or the standalone required flag.
+  if (!options.length || options.some(option => !/^[a-z0-9_]+$/.test(option.value))) {
+    throw new Error('Invalid controlled choice identifier')
+  }
+  return {
+    key, label, kind: 'select', required: true, filterable: true, formEditable: true, options,
+    validation: [...requiredRules(true), { rule: 'regex', param: '^(' + options.map(option => option.value).join('|') + ')$', message: 'Selezionare un valore consentito' }],
+    ...(defaultValue ? { defaultValue } : {}),
+  }
+}
 const opts = (entries: [string, string][]) => entries.map(([value, label]) => ({value, label}))
 const lines = opts([['frutto', 'Frutto'], ['pala', 'Pala'], ['serra', 'Serre dedicate'], ['apicoltura', 'Apicoltura complementare']])
 const phase = opts([['planned','Pianificato'],['active','In corso'],['blocked','Sospeso'],['closed','Concluso']])
@@ -14,7 +36,7 @@ const entity = (id: string, label: string, description: string, fields: CustomFi
 
 export const entities: CustomEntitySpec[] = [
   entity('product_reference','Anagrafiche prodotti FIK','Riferimenti di progetto; non prodotti vendibili automaticamente.',[text('code','Codice prodotto',true),choice('line','Filiera',lines),text('family','Famiglia'),text('format','Formato'),{key:'alcohol',label:'Prodotto alcolico',kind:'boolean',defaultValue:false,filterable:true,formEditable:true},number('price_eur','Prezzo indicativo EUR'),choice('price_status','Stato prezzo',opts([['indicative','Indicativo'],['quote','Su preventivo']]),'indicative'),memo('description','Descrizione'),memo('formulation','Specifica di formulazione'),memo('packaging','Packaging'),memo('quality','Qualità'),memo('tests','Verifiche richieste')]),
-  entity('crop_reference','Anagrafiche colture dedicate','Riferimenti agronomici e commerciali per piani a richiesta.',[text('code','Codice coltura',true),text('botanical','Nome botanico'),text('format','Formato'),text('unit','Unità di prezzo'),number('price_eur','Prezzo indicativo EUR, IVA esclusa'),text('price_status','Stato prezzo'),memo('variants','Cultivar e varietà'),memo('cycle','Ciclo colturale'),memo('season','Stagionalità'),memo('quality','Requisiti di qualità')]),
+  entity('crop_reference','Anagrafiche colture dedicate','Riferimenti agronomici e commerciali per piani a richiesta.',[text('code','Codice coltura',true),text('botanical','Nome botanico'),text('format','Formato'),text('unit','Unità di prezzo'),number('price_eur','Prezzo indicativo EUR, IVA esclusa'),choice('price_status','Stato prezzo',opts([['indicative_ex_vat','Indicativo IVA esclusa']]),'indicative_ex_vat'),memo('variants','Cultivar e varietà'),memo('cycle','Ciclo colturale'),memo('season','Stagionalità'),memo('quality','Requisiti di qualità')]),
   entity('parcel','Appezzamenti e serre','Superficie, sistema colturale e ubicazione di lavoro.',[text('code','Codice appezzamento',true),choice('line','Filiera',lines),text('location','Ubicazione'),number('area_m2','Superficie m²'),text('cultivar','Cultivar'),text('greenhouse_module','Modulo serra'),choice('status','Stato',phase,'planned'),memo('notes','Note agronomiche')]),
   entity('cultivation','Cicli colturali','Pianificazione di semina, trapianto e raccolta.',[text('code','Codice ciclo',true),text('parcel_code','Codice appezzamento',true),text('crop_code','Coltura / cultivar',true),date('planned_start','Avvio previsto'),date('planned_harvest','Raccolta prevista'),number('target_kg','Resa obiettivo kg'),choice('status','Stato',phase,'planned'),memo('protocol','Protocollo colturale e condizioni ambientali')]),
   entity('harvest_lot','Lotti di raccolta','Identità lotto, origine e quantità di materia prima.',[text('code','Codice lotto',true),text('cultivation_code','Codice ciclo',true),text('parcel_code','Appezzamento',true),choice('line','Filiera',lines),date('harvest_date','Data raccolta',true),number('quantity_kg','Peso netto kg',true),choice('release_status','Stato qualità',release,'pending'),memo('notes','Condizioni e osservazioni')]),

@@ -1,42 +1,38 @@
-import { createHash } from 'node:crypto'
 import type { ModuleSetupConfig } from '@open-mercato/shared/modules/setup'
 import type { DataEngine } from '@open-mercato/shared/lib/data/engine'
 import { installCustomEntitiesFromModules } from '@open-mercato/core/modules/entities/lib/install-from-ce'
+import { CustomEntityStorage } from '@open-mercato/core/modules/entities/data/entities'
 import { entities } from './ce'
 import { productMaster, cropMaster } from './lib/master'
+import { seedMissingReferences } from './lib/reference-seed'
+import { getDefaultRoleFeatures } from './lib/permissions'
 
-const entityIds = entities.map(e => e.id)
-const recordGrants = entityIds.flatMap(id => [`entities.records.${id}.view`, `entities.records.${id}.manage`])
-const viewGrants = entityIds.filter(id => id.endsWith(':product_reference') || id.endsWith(':crop_reference')).map(id => `entities.records.${id}.view`)
-
-export function stableReferenceId(tenantId: string, organizationId: string, entityId: string, code: string): string {
-  const hex = createHash('sha256').update(JSON.stringify([tenantId, organizationId, entityId, code])).digest('hex')
-  return `${hex.slice(0,8)}-${hex.slice(8,12)}-4${hex.slice(13,16)}-8${hex.slice(17,20)}-${hex.slice(20,32)}`
-}
+const entityIds = entities.map(entity => entity.id)
 
 export const setup: ModuleSetupConfig = {
-  defaultRoleFeatures: {
-    superadmin: ['fikalyndia_operations.view', ...recordGrants],
-    admin: ['fikalyndia_operations.view', ...recordGrants],
-    employee: ['fikalyndia_operations.view', ...viewGrants],
-  },
+  defaultRoleFeatures: getDefaultRoleFeatures(entityIds),
   async onTenantCreated({ em, tenantId }) {
     await installCustomEntitiesFromModules(em, null, { entityIds, tenantIds: [tenantId], includeGlobal: false })
   },
-  async seedDefaults({ container, tenantId, organizationId }) {
+  async seedDefaults({ em, container, tenantId, organizationId }) {
     const dataEngine = container.resolve<DataEngine>('dataEngine')
-    // Reference records only; no customers, orders, stock, actual lots, or release decisions.
-    const lists = [
-      { entityId: 'fikalyndia_operations:product_reference', rows: productMaster.map(({price_eur, ...row}) => ({...row, ...(price_eur === null ? {} : {price_eur})})) },
+    // This setup is a serialized initialization operation: reference data only.
+    await seedMissingReferences({ tenantId, organizationId }, [
+      { entityId: 'fikalyndia_operations:product_reference', rows: productMaster },
       { entityId: 'fikalyndia_operations:crop_reference', rows: cropMaster },
-    ] as const
-    for (const { entityId, rows } of lists) {
-      for (const row of rows) {
-        await dataEngine.createCustomEntityRecord({
-          entityId, recordId: stableReferenceId(tenantId, organizationId, entityId, row.code), tenantId, organizationId, values: { ...row }, notify: false,
-        })
-      }
-    }
+    ], {
+      // The record may have been deliberately soft-deleted. Existence includes
+      // tombstones; no customer or document values are read. Scope is explicit.
+      exists: async identity => (await em.count(CustomEntityStorage, {
+        entityType: identity.entityId,
+        entityId: identity.recordId,
+        tenantId: identity.tenantId,
+        organizationId: identity.organizationId,
+      }, { filters: false })) > 0,
+      create: async record => {
+        await dataEngine.createCustomEntityRecord({ ...record, notify: false })
+      },
+    })
   },
 }
 
