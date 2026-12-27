@@ -11,10 +11,10 @@ import { DevRuntimeDiagnosticsBanner } from '@open-mercato/ui/backend/dev/DevRun
 import { DevRuntimeReporter } from '@open-mercato/ui/backend/dev/DevRuntimeReporter'
 
 export const metadata: Metadata = {
-  title: 'Open Mercato',
-  description: 'AI-supportive, modular ERP foundation for product & service companies',
+  title: 'FIKALYNDIA ERP',
+  description: 'Sistema gestionale per agricoltura, trasformazione e filiere circolari FIKALYNDIA',
   icons: {
-    icon: '/open-mercato.svg',
+    icon: '/fikalyndia/brand-icon.webp',
   },
 }
 

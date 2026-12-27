@@ -1,0 +1,328 @@
+{
+  "upstream": "f0dc966f204dd8389c31cac770f5f1d63803f789",
+  "source": "Previous authorized Italian localization; only matching publicly available English keys and generic values.",
+  "selection": "Exact English text, exact placeholder/tag tokens; private-brand and external link filtering; conflicting duplicate keys removed. Newly added keys fall back to English.",
+  "scanned_files": 35,
+  "matched_entries": 16619,
+  "scanned_entries": 18867,
+  "unique_reused_keys": 16588,
+  "conflicting_keys_removed": 1,
+  "unchanged_translations": 316,
+  "details": [
+    {
+      "path": "apps/mercato/src/i18n/en.json",
+      "current": 1185,
+      "accepted": 1155,
+      "identical": 24,
+      "unsafe": 1,
+      "changed": 13,
+      "missing": 16
+    },
+    {
+      "path": "packages/core/src/modules/auth/i18n/en.json",
+      "current": 761,
+      "accepted": 702,
+      "identical": 14,
+      "unsafe": 0,
+      "changed": 1,
+      "missing": 58
+    },
+    {
+      "path": "packages/core/src/modules/customers/i18n/en.json",
+      "current": 3024,
+      "accepted": 2860,
+      "identical": 61,
+      "unsafe": 12,
+      "changed": 0,
+      "missing": 152
+    },
+    {
+      "path": "packages/core/src/modules/customer_groups/i18n/en.json",
+      "current": 209,
+      "accepted": 0,
+      "identical": 0,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 209
+    },
+    {
+      "path": "packages/core/src/modules/catalog/i18n/en.json",
+      "current": 915,
+      "accepted": 722,
+      "identical": 22,
+      "unsafe": 1,
+      "changed": 1,
+      "missing": 191
+    },
+    {
+      "path": "packages/core/src/modules/sales/i18n/en.json",
+      "current": 1500,
+      "accepted": 1494,
+      "identical": 9,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 6
+    },
+    {
+      "path": "packages/core/src/modules/wms/i18n/en.json",
+      "current": 1060,
+      "accepted": 1057,
+      "identical": 27,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 3
+    },
+    {
+      "path": "packages/core/src/modules/directory/i18n/en.json",
+      "current": 104,
+      "accepted": 102,
+      "identical": 5,
+      "unsafe": 1,
+      "changed": 0,
+      "missing": 1
+    },
+    {
+      "path": "packages/core/src/modules/entities/i18n/en.json",
+      "current": 258,
+      "accepted": 258,
+      "identical": 4,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/configs/i18n/en.json",
+      "current": 215,
+      "accepted": 201,
+      "identical": 7,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 14
+    },
+    {
+      "path": "packages/core/src/modules/dashboards/i18n/en.json",
+      "current": 117,
+      "accepted": 117,
+      "identical": 1,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/audit_logs/i18n/en.json",
+      "current": 68,
+      "accepted": 64,
+      "identical": 3,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 4
+    },
+    {
+      "path": "packages/core/src/modules/attachments/i18n/en.json",
+      "current": 183,
+      "accepted": 183,
+      "identical": 3,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/dictionaries/i18n/en.json",
+      "current": 128,
+      "accepted": 125,
+      "identical": 0,
+      "unsafe": 0,
+      "changed": 3,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/currencies/i18n/en.json",
+      "current": 162,
+      "accepted": 158,
+      "identical": 2,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 4
+    },
+    {
+      "path": "packages/core/src/modules/planner/i18n/en.json",
+      "current": 563,
+      "accepted": 563,
+      "identical": 8,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/resources/i18n/en.json",
+      "current": 768,
+      "accepted": 768,
+      "identical": 8,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/staff/i18n/en.json",
+      "current": 2074,
+      "accepted": 2066,
+      "identical": 39,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 8
+    },
+    {
+      "path": "packages/core/src/modules/business_rules/i18n/en.json",
+      "current": 407,
+      "accepted": 398,
+      "identical": 5,
+      "unsafe": 1,
+      "changed": 0,
+      "missing": 8
+    },
+    {
+      "path": "packages/core/src/modules/workflows/i18n/en.json",
+      "current": 2267,
+      "accepted": 2260,
+      "identical": 51,
+      "unsafe": 1,
+      "changed": 1,
+      "missing": 5
+    },
+    {
+      "path": "packages/core/src/modules/notifications/i18n/en.json",
+      "current": 97,
+      "accepted": 96,
+      "identical": 2,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 1
+    },
+    {
+      "path": "packages/core/src/modules/translations/i18n/en.json",
+      "current": 46,
+      "accepted": 46,
+      "identical": 0,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/integrations/i18n/en.json",
+      "current": 133,
+      "accepted": 129,
+      "identical": 2,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 4
+    },
+    {
+      "path": "packages/core/src/modules/data_sync/i18n/en.json",
+      "current": 160,
+      "accepted": 134,
+      "identical": 1,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 26
+    },
+    {
+      "path": "packages/core/src/modules/messages/i18n/en.json",
+      "current": 273,
+      "accepted": 261,
+      "identical": 2,
+      "unsafe": 1,
+      "changed": 0,
+      "missing": 11
+    },
+    {
+      "path": "packages/core/src/modules/api_keys/i18n/en.json",
+      "current": 41,
+      "accepted": 40,
+      "identical": 1,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 1
+    },
+    {
+      "path": "packages/core/src/modules/forms/i18n/en.json",
+      "current": 820,
+      "accepted": 0,
+      "identical": 0,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 820
+    },
+    {
+      "path": "packages/core/src/modules/feature_toggles/i18n/en.json",
+      "current": 96,
+      "accepted": 94,
+      "identical": 5,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 2
+    },
+    {
+      "path": "packages/core/src/modules/query_index/i18n/en.json",
+      "current": 67,
+      "accepted": 67,
+      "identical": 5,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/core/src/modules/ecommerce/i18n/en.json",
+      "current": 340,
+      "accepted": 0,
+      "identical": 0,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 340
+    },
+    {
+      "path": "packages/core/src/modules/cart/i18n/en.json",
+      "current": 12,
+      "accepted": 0,
+      "identical": 0,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 12
+    },
+    {
+      "path": "packages/core/src/modules/promotions/i18n/en.json",
+      "current": 313,
+      "accepted": 0,
+      "identical": 0,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 313
+    },
+    {
+      "path": "packages/onboarding/src/modules/onboarding/i18n/en.json",
+      "current": 103,
+      "accepted": 103,
+      "identical": 2,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    },
+    {
+      "path": "packages/search/src/modules/search/i18n/en.json",
+      "current": 239,
+      "accepted": 237,
+      "identical": 1,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 2
+    },
+    {
+      "path": "packages/scheduler/src/modules/scheduler/i18n/en.json",
+      "current": 159,
+      "accepted": 159,
+      "identical": 2,
+      "unsafe": 0,
+      "changed": 0,
+      "missing": 0
+    }
+  ]
+}
